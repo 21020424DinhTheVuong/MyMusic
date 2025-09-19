@@ -5,7 +5,7 @@ import { useColorScheme } from '@/hooks/useColorScheme'
 import { Tabs } from 'expo-router'
 import React from 'react'
 
-export default function TabLayout() {
+export default function HomeLayout() {
   const colorScheme = useColorScheme()
 
   return (
@@ -17,7 +17,7 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="play"
         options={{
           title: 'Home',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="home" color={color} />,
