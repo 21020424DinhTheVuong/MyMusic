@@ -1,13 +1,22 @@
+import MarqueeText from '@/components/animated/MarqueeText'
+import RotatingImage from '@/components/animated/RotatingImage'
+import MusicPlayer from '@/components/search/PlayerBar'
 import { IconSymbol } from '@/components/ui/IconSymbol'
 import { Colors } from '@/constants/Colors'
-import React from 'react'
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
+import React, { useState } from 'react'
+import { Pressable, StyleSheet, View } from 'react-native'
 
 function ModalPlay() {
+  const [isPlaying, setIsPlaying] = useState(false)
+
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
-        <Image source={require('../../../assets/slide/1.jpg')} style={styles.image} />
+        <RotatingImage
+          source={require('../../../assets/slide/1.jpg')}
+          size={250}
+          isPlaying={isPlaying}
+        />
       </View>
 
       <View style={styles.informationSongContainer}>
@@ -16,14 +25,24 @@ function ModalPlay() {
         </Pressable>
 
         <View style={styles.informationSong}>
-          <Text style={styles.nameSong}>Phesp mafu</Text>
-          <Text style={styles.authorSong}>CUonvaf</Text>
+          <MarqueeText
+            text="Phesp mafu ahlksdl lkasjhdj lasjlkdsoduqwi lkashd"
+            style={styles.nameSong}
+            width={200}
+          />
+          <MarqueeText
+            text="CUonvaf siêu dài để testddgf ádasdsda"
+            style={styles.authorSong}
+            width={180}
+          />
         </View>
 
         <Pressable>
           <IconSymbol name="heart-outline" color={'white'} size={25} />
         </Pressable>
       </View>
+
+      <MusicPlayer isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
     </View>
   )
 }

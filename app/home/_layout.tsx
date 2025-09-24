@@ -24,7 +24,7 @@ export default function HomeLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="playlist"
         options={{
           title: 'PlayLists',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="list" color={color} />,

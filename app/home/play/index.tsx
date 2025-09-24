@@ -30,7 +30,7 @@ export default function HomeScreen() {
               <Text style={{ color: 'white', fontSize: 25 }}>Beat that touch your heart</Text>
             </View>
 
-            <SearchBar />
+            <SearchBar mode="push" />
             <SlidingAnimated />
 
             <ActionButton />

@@ -6,19 +6,23 @@ import { IconSymbol } from './ui/IconSymbol'
 
 type SearchBarProps = {
   defaultQuery?: string
+  mode?: 'push' | 'replace'
+  // loading: boolean
+  setLoading: (val: boolean) => void
 }
-function SearchBar({ defaultQuery = '' }: SearchBarProps) {
+function SearchBar({ defaultQuery = '', mode = 'push', setLoading }: SearchBarProps) {
   const [query, setQuery] = useState<string>(defaultQuery)
   const router = useRouter()
 
-  const handleSearch = () => {
+  const handleSearch = async () => {
     if (query.trim().length > 0) {
-      router.push({
+      router[mode]({
         pathname: '/home/play/search',
         params: { query },
       })
     }
   }
+
   return (
     <View style={styles.textInputContainer}>
       <TextInput
@@ -28,8 +32,11 @@ function SearchBar({ defaultQuery = '' }: SearchBarProps) {
         value={query}
         onChangeText={(text) => setQuery(text)}
         onSubmitEditing={handleSearch} // khi nhấn Enter
-        autoCorrect={false}
-        returnKeyType="search"
+        autoCorrect={true}
+        keyboardType="default" // ✅ phải là default mới gõ được tiếng Việt có dấu
+        textContentType="none" // ✅ tránh gợi ý sai trên iOS
+        importantForAutofill="no"
+        // returnKeyType="search"
       />
       <Pressable onPress={handleSearch} style={{ position: 'absolute', right: 10, padding: 5 }}>
         <IconSymbol name="search" color={Colors.light.smoke} size={20} />
